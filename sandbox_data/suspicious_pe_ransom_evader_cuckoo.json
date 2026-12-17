@@ -1,0 +1,42 @@
+{
+  "info": {
+    "package": "CAPE-Sandbox",
+    "duration": 8.4
+  },
+  "target": {
+    "file": {
+      "name": "suspicious_pe_ransom_evader.exe",
+      "sha256": "adffcbc30c06349700505b1e431c46f348a4c21a1623e2195bba3b18dd220fb5"
+    }
+  },
+  "behavior": {
+    "processes": [
+      {
+        "process_name": "suspicious_pe_ransom_evader.exe",
+        "pid": 2048,
+        "command_line": "suspicious_pe_ransom_evader.exe"
+      }
+    ],
+    "summary": {
+      "file_created": [],
+      "regkey_written": [],
+      "mutex": []
+    }
+  },
+  "network": {
+    "dns": [],
+    "http": [],
+    "hosts": []
+  },
+  "dropped": [],
+  "observed_capabilities": [
+    "anti_debug_evasion"
+  ],
+  "signatures": [
+    {
+      "name": "anti_sandbox_early_exit",
+      "severity": 3,
+      "description": "Probed SbieDll.dll and VBoxService then terminated cleanly before payload execution."
+    }
+  ]
+}

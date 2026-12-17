@@ -1,0 +1,29 @@
+# Skandavel Static Analysis Workbench — Cross-Platform Dependencies (Python 3.9 - 3.14+)
+# Core ASGI Web API & File Upload
+fastapi>=0.111.0
+uvicorn>=0.24.0
+python-multipart>=0.0.9
+aiofiles>=23.2.1
+
+# Binary Header, ELF & Schema Inspection
+pefile>=2023.2.7
+pyelftools>=0.31
+jsonschema>=4.17.0
+
+# OS-aware MIME / Magic Byte Detection (Windows AMD64 uses bundled libmagic DLLs)
+python-magic>=0.4.27; sys_platform != "win32"
+python-magic-bin>=0.4.14; sys_platform == "win32" and platform_machine == "AMD64"
+
+# Native YARA & Disassembly Engines
+# (If wheels are unavailable for a minimal OS/Python build, use requirements-minimal.txt)
+yara-python>=4.5.0
+capstone>=5.0.7
+
+# Unit & API Test Client
+httpx>=0.25.0
+
+# Optional enhancements (install separately if desired):
+# websockets>=12.0     (optional uvicorn extras)
+# lief>=0.12.3         (Authenticode certificate signer extraction)
+# python-ssdeep        (Fuzzy hashing; requires libfuzzy-dev on Linux)
+# pytest>=7.4.0        (Optional test runner; built-in unittest also works)

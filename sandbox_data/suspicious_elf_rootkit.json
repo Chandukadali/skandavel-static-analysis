@@ -1,0 +1,53 @@
+{
+  "sample_sha256": "5a54f1d4eab7093e373963d595b1bdd566c8d4cdf3e70ccf669c19e3594bb3b6",
+  "sample_name": "suspicious_elf_rootkit.elf",
+  "sandbox_engine": "LinuxTraceSandbox v1.4",
+  "execution_duration_sec": 30.0,
+  "evasion_detected": false,
+  "processes": [
+    {
+      "process_name": "suspicious_elf_rootkit.elf",
+      "pid": 9112,
+      "command_line": "./suspicious_elf_rootkit.elf"
+    }
+  ],
+  "network": {
+    "dns_queries": [],
+    "http_requests": [
+      {
+        "url": "http://203.0.113.77/bot.elf"
+      }
+    ],
+    "tcp_udp_connections": [
+      {
+        "dst_ip": "203.0.113.77",
+        "dst_port": 80
+      }
+    ]
+  },
+  "filesystem": {
+    "created": [
+      "/etc/ld.so.preload",
+      "/etc/cron.d/sys_sync",
+      "/dev/shm/.kworker_cache"
+    ],
+    "dropped_files": []
+  },
+  "registry": {
+    "set_values": []
+  },
+  "mutexes": [],
+  "observed_capabilities": [
+    "rootkit_hooking",
+    "network_c2",
+    "anti_debug_evasion",
+    "execution_and_dynamic_loading"
+  ],
+  "behavioral_signatures": [
+    {
+      "name": "modifies_ld_so_preload",
+      "severity": 4,
+      "description": "Wrote preload library path to /etc/ld.so.preload"
+    }
+  ]
+}

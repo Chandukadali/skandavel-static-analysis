@@ -1,0 +1,13 @@
+# Skandavel Static Analysis Workbench — Zero-Native-Compiler Minimal Profile
+# Use this file on Windows Cloud ARM64, restricted containers, or unreleased Python versions
+# where prebuilt yara-python / capstone / libmagic wheels are not yet published.
+# Skandavel automatically enables its pure-Python YARA scanner and magic-byte detector.
+
+fastapi>=0.111.0
+uvicorn>=0.24.0
+python-multipart>=0.0.9
+aiofiles>=23.2.1
+pefile>=2023.2.7
+pyelftools>=0.31
+jsonschema>=4.17.0
+httpx>=0.25.0

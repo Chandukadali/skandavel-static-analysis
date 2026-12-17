@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skandavel | Static Analysis Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('maltriage_theme');
+        if (t === 'ivory') document.documentElement.setAttribute('data-theme', 'ivory');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="splash-active">
+  <!-- Luxury Opening Splash Screen (Fresh Open / Page Refresh) -->
+  <div class="splash-overlay" id="splashOverlay" role="status" aria-live="polite" aria-label="Initializing Skandavel Static Analysis">
+    <div class="splash-ambient" aria-hidden="true"></div>
+    <div class="splash-stage">
+      <div class="splash-emblem" aria-hidden="true">
+        <div class="splash-ring-outer"></div>
+        <div class="splash-crest">
+          <svg class="splash-crest-svg" width="52" height="52" viewBox="0 0 28 28" fill="none">
+            <path class="draw-shield" pathLength="100" d="M14 2.2L24.5 6.8V13.8C24.5 19.7 20 24.3 14 26C8 24.3 3.5 19.7 3.5 13.8V6.8L14 2.2Z" stroke="currentColor" stroke-width="1.15"/>
+            <path class="draw-inner" pathLength="100" d="M14 5.2L21.5 8.5V13.7C21.5 18 18.2 21.4 14 22.8C9.8 21.4 6.5 18 6.5 13.7V8.5L14 5.2Z" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.8"/>
+            <path class="draw-vel-head" pathLength="100" d="M14 7.5L16.6 12.1L14 13.9L11.4 12.1L14 7.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            <path class="draw-vel-shaft" pathLength="100" d="M14 13.9V20.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="splash-title">SKANDAVEL</div>
+      <div class="splash-sub">STATIC ANALYSIS</div>
+      <div class="splash-divider" aria-hidden="true"><span>◆</span></div>
+      <div class="splash-track" aria-hidden="true"><div class="splash-bar"></div></div>
+      <div class="splash-caption">INITIALIZING READ-ONLY WORKBENCH</div>
+    </div>
+  </div>
+
+  <div class="shell" id="appShell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2.2L24.5 6.8V13.8C24.5 19.7 20 24.3 14 26C8 24.3 3.5 19.7 3.5 13.8V6.8L14 2.2Z" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M14 5.2L21.5 8.5V13.7C21.5 18 18.2 21.4 14 22.8C9.8 21.4 6.5 18 6.5 13.7V8.5L14 5.2Z" stroke="currentColor" stroke-opacity="0.4" stroke-width="0.9"/>
+            <path d="M14 7.8L16.4 12.2L14 13.8L11.6 12.2L14 7.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M14 13.8V19.6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">SKANDAVEL</div>
+          <div class="brand-sub">STATIC ANALYSIS</div>
+        </div>
+      </div>
+
+      <div class="sidebar-cta">
+        <button class="btn-cta" id="sidebarNewBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New Evidence Intake</span>
+        </button>
+      </div>
+
+      <div class="side-label"><span>INVESTIGATION</span></div>
+      <nav class="nav" id="mainNav">
+        <button class="active" data-page="overview" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button data-page="upload" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Evidence Intake</span>
+        </button>
+        <button data-page="analysis" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="9" y1="17.5" x2="13" y2="17.5"/></svg>
+          <span>Static Analysis</span>
+        </button>
+        <button data-page="imports" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Imports &amp; Crypto</span>
+        </button>
+        <button data-page="strings" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span>Strings &amp; Deobfuscation</span>
+        </button>
+      </nav>
+
+      <div class="side-label"><span>INTELLIGENCE</span></div>
+      <nav class="nav">
+        <button data-page="iocs" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>IOC Explorer</span>
+        </button>
+        <button data-page="yara" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>YARA Engine</span>
+        </button>
+        <button data-page="sandbox" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Sandbox Correlation</span>
+        </button>
+      </nav>
+
+      <div class="side-label"><span>ARCHIVES &amp; DOSSIERS</span></div>
+      <nav class="nav">
+        <button data-page="history" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Case History</span>
+        </button>
+        <button data-page="reports" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Investigation Reports</span>
+        </button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="engine-plaque">
+          <div class="sys-line"><span class="system-dot"></span><span>Read-Only Static Engine</span></div>
+          <div class="sys-sub" id="sidebarEngineInfo">Initializing engine...</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <header class="topbar">
+        <div class="crumb">
+          <button class="btn small mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu">Menu</button>
+          <span class="crumb-muted">Atelier</span>
+          <span class="crumb-sep">◆</span>
+          <strong id="crumbPage">Overview</strong>
+          <span id="crumbSampleWrap" style="display:none">
+            <span class="crumb-sep">◆</span>
+            <span class="mono crumb-sample" id="crumbSample"></span>
+          </span>
+        </div>
+        <div class="top-actions">
+          <span class="pill-static">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            STATIC ONLY · NO EXECUTION
+          </span>
+          <button class="theme-switch" id="themeToggleBtn" type="button" title="Switch Atelier Edition (Obsidian / Ivory)">
+            <span class="theme-swatch"></span>
+            <span id="themeToggleLabel">Ivory Edition</span>
+          </button>
+          <a class="top-link" href="/api/docs" target="_blank">API Docs</a>
+          <button class="btn small gold-outline" id="topExportBtn" type="button" style="display:none">Export Dossier</button>
+        </div>
+      </header>
+
+      <!-- Live Progress Strip -->
+      <div class="progress-strip" id="progressStrip" style="display:none">
+        <div class="progress-strip-inner">
+          <span class="mono" id="progressLabel">Initializing analysis pipeline...</span>
+          <span class="mono" id="progressPct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="content">
+        <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+        <section class="page active" id="overview">
+          <div class="luxury-hero">
+            <div class="page-head" style="margin-bottom:0">
+              <div>
+                <div class="eyebrow">SECURITY OPERATIONS · EXECUTIVE WORKSPACE</div>
+                <h1>Investigation overview</h1>
+                <div class="subtitle">Read-only binary intelligence, cryptographic fingerprinting, tuned YARA telemetry, and indicator attribution.</div>
+              </div>
+              <div class="actions">
+                <button class="btn" id="overviewCorpusBtn" type="button">Run Verification Corpus (7)</button>
+                <button class="btn primary" onclick="go('upload')" type="button">+ New Evidence Intake</button>
+              </div>
+            </div>
+            <div class="ornament-rule" aria-hidden="true"><span>◆</span></div>
+          </div>
+
+          <div class="grid stats" id="overviewStats">
+            <div class="panel stat stat-plaque">
+              <div class="stat-head-row">
+                <div class="stat-top">FILES PROCESSED</div>
+                <span class="stat-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statFiles">0</div>
+              <div class="stat-note" id="statCasesNote">0 investigation cases</div>
+            </div>
+            <div class="panel stat stat-plaque">
+              <div class="stat-head-row">
+                <div class="stat-top">FLAGGED CASES</div>
+                <span class="stat-icon ruby" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statFlagged">0</div>
+              <div class="stat-note">Malicious or suspicious verdicts</div>
+            </div>
+            <div class="panel stat stat-plaque">
+              <div class="stat-head-row">
+                <div class="stat-top">UNIQUE INDICATORS</div>
+                <span class="stat-icon sapphire" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statIocs">0</div>
+              <div class="stat-note">Network, host, and crypto IOCs</div>
+            </div>
+            <div class="panel stat stat-plaque">
+              <div class="stat-head-row">
+                <div class="stat-top">YARA SIGNATURES</div>
+                <span class="stat-icon emerald" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statYara">0</div>
+              <div class="stat-note" id="statYaraNote">Active tuned rule repository</div>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Recent evidence &amp; cases</span>
+                <button class="btn small" onclick="go('history')" type="button">View all cases</button>
+              </div>
+              <div class="table-wrap" id="overviewRecentTable">
+                <div class="empty-note">No cases recorded yet. Submit an artifact or run the verification corpus.</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Case ledger activity</span>
+                <span class="panel-meta">Persistent SQLite log</span>
+              </div>
+              <div class="panel-body" id="overviewActivityList">
+                <div class="empty-note">No pipeline events recorded yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 2: EVIDENCE INTAKE ==================== -->
+        <section class="page" id="upload">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">CASE MANAGEMENT · EVIDENCE INTAKE</div>
+              <h1>Submit evidence</h1>
+              <div class="subtitle">Stage single or multiple specimens for read-only static inspection and optional sandbox telemetry correlation.</div>
+            </div>
+            <div class="actions">
+              <button class="btn" id="runCorpusIntakeBtn" type="button">Run Full Synthetic Corpus (7)</button>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Artifact intake vault</span>
+                <span class="pill blue">READ-ONLY</span>
+              </div>
+              <div class="panel-body">
+                <div class="upload-box" id="dropzone">
+                  <div class="upload-symbol">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <strong>Drop target artifact(s) here</strong>
+                  <p>Stage single or multiple files for batch clustering and cross-sample IOC deduplication.</p>
+                  <input type="file" id="fileInput" multiple hidden />
+                  <button class="btn" type="button" onclick="document.getElementById('fileInput').click()">Browse local artifacts</button>
+                  <div class="drop-hint">PE, ELF, Mach-O, PS1, VBS, JS, SH, PDF, OLE2, ZIP/OOXML, raw binary · Max 100 MB/file</div>
+                </div>
+
+                <div id="selectedFilesWrap" class="selected-files-wrap" style="display:none">
+                  <div class="selected-files-hdr">
+                    <span id="selectedFilesCount">0 file(s) staged</span>
+                    <button class="btn-link danger" id="clearFilesBtn" type="button">Clear all</button>
+                  </div>
+                  <div id="selectedFilesList" class="selected-files-list"></div>
+                </div>
+
+                <div class="form-grid" style="margin-top:16px">
+                  <div class="kv">
+                    <label>Case reference</label>
+                    <span><input class="input" id="caseRefInput" placeholder="Auto-generated (e.g. CASE-0242)" /></span>
+                  </div>
+                  <div class="kv">
+                    <label>Evidence source</label>
+                    <span>
+                      <select class="input" id="evidenceSourceInput">
+                        <option value="endpoint_collection">Endpoint collection</option>
+                        <option value="email_attachment">Email attachment</option>
+                        <option value="network_capture">Network capture</option>
+                        <option value="removable_media">Removable media</option>
+                        <option value="threat_feed">Threat feed / Hunt</option>
+                      </select>
+                    </span>
+                  </div>
+                  <div class="kv">
+                    <label>Analyst notes</label>
+                    <span><input class="input" id="analystNotesInput" placeholder="Context, host, collection timestamp" /></span>
+                  </div>
+                  <div class="kv">
+                    <label>Sandbox telemetry</label>
+                    <span class="sb-attach-inline">
+                      <input type="file" id="sandboxFileInput" accept=".json,application/json" hidden />
+                      <button class="btn small" type="button" onclick="document.getElementById('sandboxFileInput').click()">Attach Standard / CAPE JSON</button>
+                      <span id="selectedSandboxFile" class="mono muted-text" style="display:none"></span>
+                      <button id="clearSandboxBtn" class="btn-link danger" type="button" style="display:none">Remove</button>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="options-grid">
+                  <label class="chk"><input type="checkbox" id="enableYara" checked /> Enable YARA scanning</label>
+                  <label class="chk"><input type="checkbox" id="enableXorScan" checked /> Single-byte XOR crib scan</label>
+                  <label class="chk"><input type="checkbox" id="autoMatchSandbox" checked /> Auto-match sandbox_data/</label>
+                  <label class="chk"><input type="checkbox" id="includeBenignInfra" /> Include benign infra domains</label>
+                  <label class="chk">
+                    Rule profile:
+                    <select class="input inline-select" id="ruleProfile">
+                      <option value="tuned" selected>Tuned Zero-FP</option>
+                      <option value="all">Tuned + Legacy</option>
+                    </select>
+                  </label>
+                  <label class="chk">
+                    Min string len:
+                    <input type="number" class="input inline-num" id="minStringLen" value="4" min="3" max="24" />
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn primary" id="analyzeBtn" type="button" disabled>Begin Static Inspection</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Built-in Verification Corpus -->
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Synthetic verification corpus</span>
+                <span class="panel-meta">Inert test fixtures</span>
+              </div>
+              <div class="panel-body">
+                <p class="muted-note">
+                  Non-functional PE, ELF, and PowerShell test fixtures with paired Standard &amp; CAPE sandbox telemetry for deterministic validation.
+                </p>
+                <div class="table-wrap" id="corpusTableWrap">
+                  <div class="empty-note">Loading sample corpus...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 3: STATIC ANALYSIS ==================== -->
+        <section class="page" id="analysis">
+          <div id="analysisEmpty" class="panel"><div class="panel-body"><div class="empty-note">No active case selected. Submit an artifact in Evidence Intake or open one from Case History.</div></div></div>
+          <div id="analysisBody" style="display:none">
+            <!-- Batch Matrix (only when batch > 1) -->
+            <div class="panel" id="batchMatrixPanel" style="display:none;margin-bottom:16px">
+              <div class="panel-head">
+                <span class="panel-title">Batch Triage Matrix</span>
+                <div class="batch-pills" id="batchSummaryPills"></div>
+              </div>
+              <div class="table-wrap">
+                <table id="batchMatrixTable"></table>
+              </div>
+            </div>
+
+            <!-- Threat / Sample Header Strip -->
+            <div class="analysis-hdr">
+              <div class="analysis-hdr-main">
+                <div class="eyebrow" id="analysisCaseEyebrow">CASE / SAMPLE</div>
+                <div class="analysis-title-row">
+                  <h1 id="analysisSampleName">—</h1>
+                  <span class="pill" id="analysisSeverityPill">—</span>
+                  <span class="pill gray" id="analysisVerdictPill">—</span>
+                </div>
+                <div class="analysis-meta-row" id="analysisMetaRow"></div>
+              </div>
+              <div class="actions analysis-hdr-actions">
+                <div class="chronograph-gauge" id="analysisGaugeWrap">
+                  <div id="analysisGaugeSvg"></div>
+                  <div class="score-readout">
+                    <span class="score-label">RISK INDEX</span>
+                    <strong id="analysisScoreNum">0 / 100</strong>
+                  </div>
+                </div>
+                <button class="btn" onclick="go('reports')" type="button">View Dossier</button>
+                <button class="btn primary" id="analysisExportJsonBtn" type="button">Export JSON</button>
+              </div>
+            </div>
+
+            <!-- Segmented Pill Tabs -->
+            <div class="seg-tabs" id="analysisSegTabs">
+              <button class="seg-tab active" data-subtab="sa-overview" type="button">Overview</button>
+              <button class="seg-tab" data-subtab="sa-headers" type="button">Headers &amp; Sections</button>
+              <button class="seg-tab" data-subtab="sa-disasm" type="button">Disassembly &amp; Hex</button>
+              <button class="seg-tab" data-subtab="sa-nonbin" type="button">Document / Script / Archive</button>
+              <button class="seg-tab" data-subtab="sa-hashes" type="button">Hashes &amp; Clustering</button>
+            </div>
+
+            <!-- SUBTAB 1: Overview (2x2 Dashboard Grid) -->
+            <div class="subtab-panel active" id="sa-overview">
+              <div class="grid two-col-eq">
+                <!-- Card 1: Artifact Metadata -->
+                <div class="panel">
+                  <div class="panel-head"><span class="panel-title">Artifact Metadata</span><span class="panel-meta" id="metaFormatTag">—</span></div>
+                  <div class="panel-body" id="saMetadataBox"></div>
+                </div>
+
+                <!-- Card 2: Attack Surface Map (SVG Hexagonal Radar) -->
+                <div class="panel">
+                  <div class="panel-head">
+                    <span class="panel-title">Attack Surface Map</span>
+                    <span class="panel-meta">6-axis static vector profile</span>
+                  </div>
+                  <div class="panel-body radar-wrap" id="saRadarBox"></div>
+                </div>
+              </div>
+
+              <div class="grid two-col-eq" style="margin-top:16px">
+                <!-- Card 3: Signal Distribution Donut + Score Factors -->
+                <div class="panel">
+                  <div class="panel-head">
+                    <span class="panel-title">Risk Attribution</span>
+                    <span class="panel-meta" id="saFactorCount">0 factors</span>
+                  </div>
+                  <div class="panel-body" id="saRiskBox"></div>
+                </div>
+
+                <!-- Card 4: Sliding-Window Entropy Curve + Top MITRE / Entities -->
+                <div class="panel">
+                  <div class="panel-head">
+                    <span class="panel-title">Entropy Profile &amp; Key Indicators</span>
+                    <span class="panel-meta" id="saEntropyTag">Peak: —</span>
+                  </div>
+                  <div class="panel-body" id="saEntropyAndEntitiesBox"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBTAB 2: Headers & Sections -->
+            <div class="subtab-panel" id="sa-headers">
+              <div id="saHeadersContent"></div>
+            </div>
+
+            <!-- SUBTAB 3: Capstone Disassembly & Hex Inspector -->
+            <div class="subtab-panel" id="sa-disasm">
+              <div id="saDisasmContent"></div>
+            </div>
+
+            <!-- SUBTAB 4: Document / Script / Archive Inspector -->
+            <div class="subtab-panel" id="sa-nonbin">
+              <div id="saNonBinaryContent"></div>
+            </div>
+
+            <!-- SUBTAB 5: Hashes & Batch Clustering -->
+            <div class="subtab-panel" id="sa-hashes">
+              <div id="saHashesContent"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 4: IMPORTS & CRYPTO ==================== -->
+        <section class="page" id="imports">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">STATIC ANALYSIS · BINARY DEPENDENCIES</div>
+              <h1>Imports, capabilities &amp; crypto</h1>
+              <div class="subtitle">Imported APIs, inferred MITRE ATT&amp;CK capabilities, compiler fingerprints, and cryptographic constants.</div>
+            </div>
+          </div>
+          <div id="importsContent"><div class="panel"><div class="panel-body"><div class="empty-note">Select or analyze an artifact to inspect imports, capabilities, and cryptographic signatures.</div></div></div></div>
+        </section>
+
+        <!-- ==================== PAGE 5: STRINGS & DEOBFUSCATION ==================== -->
+        <section class="page" id="strings">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">STATIC ANALYSIS · DEOBFUSCATION ENGINE</div>
+              <h1>Strings &amp; decoded payloads</h1>
+              <div class="subtitle">ASCII, UTF-16LE/BE, Base64/zlib, Hex, CharCode, Backtick, and single-byte XOR decoded strings with section provenance.</div>
+            </div>
+          </div>
+          <div id="stringsContent"><div class="panel"><div class="panel-body"><div class="empty-note">Select or analyze an artifact to inspect extracted and deobfuscated strings.</div></div></div></div>
+        </section>
+
+        <!-- ==================== PAGE 6: IOC EXPLORER ==================== -->
+        <section class="page" id="iocs">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">THREAT INTELLIGENCE · EXTRACTED INDICATORS</div>
+              <h1>IOC explorer</h1>
+              <div class="subtitle">Deduplicated, SOC-defanged indicators with validation state, RFC/infrastructure tagging, and STIX 2.1 / CSV exports.</div>
+            </div>
+            <div class="actions">
+              <button class="btn" id="iocExportCsvBtn" type="button">Export CSV</button>
+              <button class="btn primary" id="iocExportStixBtn" type="button">Export STIX 2.1</button>
+            </div>
+          </div>
+          <div id="iocContent"><div class="panel"><div class="panel-body"><div class="empty-note">Select or analyze an artifact to explore extracted IOCs.</div></div></div></div>
+        </section>
+
+        <!-- ==================== PAGE 7: YARA ENGINE ==================== -->
+        <section class="page" id="yara">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">DETECTION ENGINEERING · SIGNATURE ENGINE</div>
+              <h1>YARA rules &amp; benchmarking</h1>
+              <div class="subtitle">Inspect signature hits, synthesize candidate rules from active artifacts, validate index.yar, and benchmark FP rates.</div>
+            </div>
+            <div class="actions">
+              <label class="chk"><input type="checkbox" id="yaraBenchIncludeLegacy" /> Include legacy</label>
+              <button class="btn" id="validateYaraBtn" type="button">Validate Index</button>
+              <button class="btn primary" id="runBenchmarkBtn" type="button">Run Precision/Recall Benchmark</button>
+            </div>
+          </div>
+
+          <div id="yaraSampleHitsBox"></div>
+          <div id="yaraValidationBanner"></div>
+          <div id="yaraBenchmarkResults"></div>
+
+          <div class="grid two-col" style="margin-top:16px">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Loaded Rules Catalog</span>
+                <select class="input inline-select" id="yaraProfileFilter">
+                  <option value="all">All profiles</option>
+                  <option value="tuned" selected>Tuned Zero-FP</option>
+                  <option value="legacy">Legacy</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="table-wrap" id="yaraRulesTableWrap">
+                <div class="empty-note">Loading YARA catalog...</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Rule Synthesizer &amp; Custom Editor</span>
+                <button class="btn small" id="loadAutoRuleBtn" type="button">Load Auto-Draft from Active Sample</button>
+              </div>
+              <div class="panel-body">
+                <div class="toolbar">
+                  <input type="text" class="input" id="customRuleFilename" value="custom_detection.yar" placeholder="rule_name.yar" />
+                  <button class="btn small" id="testCustomRuleBtn" type="button">Test Compile</button>
+                  <button class="btn small primary" id="saveCustomRuleBtn" type="button">Save Rule</button>
+                </div>
+                <textarea id="customRuleEditor" class="code-textarea" rows="12" placeholder="rule Custom_Rule {&#10;    meta:&#10;        severity = &quot;high&quot;&#10;    strings:&#10;        $s1 = &quot;suspicious_marker&quot; ascii wide&#10;    condition:&#10;        $s1&#10;}"></textarea>
+                <div id="customRuleStatus" style="margin-top:10px"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 8: SANDBOX CORRELATION ==================== -->
+        <section class="page" id="sandbox">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">BEHAVIORAL VALIDATION · TELEMETRY JOIN</div>
+              <h1>Sandbox correlation</h1>
+              <div class="subtitle">Cross-reference static predictions against controlled Standard or Cuckoo/CAPE sandbox execution logs.</div>
+            </div>
+          </div>
+          <div id="sandboxContent"><div class="panel"><div class="panel-body"><div class="empty-note">Select or analyze an artifact with matched or attached sandbox JSON telemetry.</div></div></div></div>
+        </section>
+
+        <!-- ==================== PAGE 9: CASE HISTORY ==================== -->
+        <section class="page" id="history">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">CASE MANAGEMENT · PERSISTENT REGISTER</div>
+              <h1>Case history</h1>
+              <div class="subtitle">All triaged cases persisted in SQLite across server sessions.</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-body">
+              <div class="toolbar">
+                <input class="input" id="historySearch" placeholder="Search filename, case ref, or SHA-256..." oninput="renderHistoryTable()" />
+                <select class="input inline-select" id="historyVerdictFilter" onchange="renderHistoryTable()">
+                  <option value="">All verdicts</option>
+                  <option value="MALICIOUS">Malicious</option>
+                  <option value="SUSPICIOUS">Suspicious</option>
+                  <option value="CLEAN">Clean</option>
+                </select>
+              </div>
+              <div class="table-wrap" id="historyTableWrap">
+                <div class="empty-note">No cases recorded yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 10: INVESTIGATION REPORTS ==================== -->
+        <section class="page" id="reports">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">CASE MANAGEMENT · DELIVERABLES</div>
+              <h1>Investigation dossier</h1>
+              <div class="subtitle">Executive forensic triage record and machine-readable exports for the active case.</div>
+            </div>
+            <div class="actions">
+              <button class="btn" onclick="window.print()" type="button">Print / Save PDF</button>
+              <button class="btn" id="repDlMd" type="button">Markdown</button>
+              <button class="btn" id="repDlHtml" type="button">Standalone HTML</button>
+              <button class="btn" id="repDlCsv" type="button">CSV IOCs</button>
+              <button class="btn" id="repDlStix" type="button">STIX 2.1</button>
+              <button class="btn primary" id="repDlJson" type="button">JSON Manifest</button>
+            </div>
+          </div>
+          <div id="reportPaperWrap">
+            <div class="panel"><div class="panel-body"><div class="empty-note">Select or analyze a case to view its investigation dossier.</div></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

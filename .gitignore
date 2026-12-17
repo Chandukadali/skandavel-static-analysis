@@ -1,0 +1,37 @@
+# Virtual Environments
+venv/
+.venv/
+backend/venv/
+env/
+
+# Python Bytecode & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Runtime Uploads, Reports & SQLite Databases
+uploads/*
+!uploads/.gitkeep
+backend/reports/*
+!backend/reports/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary Test / User Custom Rules
+backend/yara_rules/custom/*
+!backend/yara_rules/custom/.gitkeep
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

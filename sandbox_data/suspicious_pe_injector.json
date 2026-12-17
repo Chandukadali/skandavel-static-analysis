@@ -1,0 +1,85 @@
+{
+  "sample_sha256": "518f54665801557345c4a53a416a637b14fb6278c7030857c9aa1f5de570cb89",
+  "sample_name": "suspicious_pe_injector.exe",
+  "sandbox_engine": "SyntheticControlSandbox v2.1",
+  "execution_duration_sec": 62.5,
+  "evasion_detected": false,
+  "processes": [
+    {
+      "process_name": "suspicious_pe_injector.exe",
+      "pid": 4120,
+      "command_line": "suspicious_pe_injector.exe"
+    },
+    {
+      "process_name": "svchost.exe",
+      "pid": 4388,
+      "command_line": "C:\\Windows\\System32\\svchost.exe"
+    }
+  ],
+  "network": {
+    "dns_queries": [
+      {
+        "query": "cdn-telemetry-update.xyz"
+      },
+      {
+        "query": "stage2-runtime-dga.net"
+      }
+    ],
+    "http_requests": [
+      {
+        "url": "http://198.51.100.44:8080/gate.php"
+      },
+      {
+        "url": "https://cdn-telemetry-update.xyz/stage2.bin"
+      },
+      {
+        "url": "http://stage2-runtime-dga.net/checkin"
+      }
+    ],
+    "tcp_udp_connections": [
+      {
+        "dst_ip": "198.51.100.44",
+        "dst_port": 8080
+      }
+    ]
+  },
+  "filesystem": {
+    "created": [
+      "C:\\Users\\Public\\stage2.bin"
+    ],
+    "dropped_files": [
+      {
+        "name": "stage2.bin",
+        "path": "C:\\Users\\Public\\stage2.bin",
+        "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      }
+    ]
+  },
+  "registry": {
+    "set_values": [
+      "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SysHealth"
+    ]
+  },
+  "mutexes": [
+    "Global\\InjMutex_91A2",
+    "\\\\.\\pipe\\telemetry_ipc"
+  ],
+  "observed_capabilities": [
+    "process_injection",
+    "persistence",
+    "network_c2",
+    "execution_and_dynamic_loading"
+  ],
+  "behavioral_signatures": [
+    {
+      "name": "allocates_rwx_remote_memory",
+      "severity": 3,
+      "description": "Injected thread into svchost.exe"
+    },
+    {
+      "name": "creates_run_key_persistence",
+      "severity": 3,
+      "description": "Added HKCU Run key SysHealth"
+    }
+  ]
+}

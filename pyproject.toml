@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skandavel"
+version = "2.1.0"
+description = "Skandavel Static Analysis — Cross-platform malware triage, YARA scanning, entry-point disassembly, sandbox correlation, and STIX 2.1 IoC workbench."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn>=0.24.0",
+    "python-multipart>=0.0.9",
+    "aiofiles>=23.2.1",
+    "pefile>=2023.2.7",
+    "pyelftools>=0.31",
+    "jsonschema>=4.17.0",
+]
+
+[project.optional-dependencies]
+native = [
+    "yara-python>=4.5.0",
+    "capstone>=5.0.7",
+    "python-magic>=0.4.27; sys_platform != 'win32'",
+    "python-magic-bin>=0.4.14; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "lief>=0.12.3",
+]
+dev = [
+    "pytest>=7.4.0",
+    "httpx>=0.25.0",
+    "jsonschema>=4.17.0",
+]
+full = [
+    "skandavel[native,dev]",
+]
+
+[project.scripts]
+skandavel = "triage:main"
+skandavel-web = "backend.main:run_server"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
